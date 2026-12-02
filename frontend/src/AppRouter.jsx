@@ -18,7 +18,7 @@ function AppRouter(){
             <Route element={<ProtectedLayout />}>
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/monitoring" element={<ComputerMonPage/>} />
-              <Route path="/repairs" element={<RepairsTrackPage/>} />
+              <Route path="/tracking" element={<RepairsTrackPage/>} />
               {/* <Route path="/blocks" element={<BlocksPage />} /> */}
             </Route>
             <Route path="*" element={<NotFound />} />
