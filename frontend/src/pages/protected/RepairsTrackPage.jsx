@@ -58,16 +58,17 @@ const repairTypes = [
 ]
 
 function RepairsTrackPage() {
-
   const [maintenanceItems, setMaintenanceItems] = useState(items_DUMMY);
   const [rooms, setRooms] = useState(rooms_DUMMY);
+
   const [textFilter, setTextFilter] = useState('')
   const [statusFilter, setStatusFilter] = useState('');
-  //prints the selected status type to console
-  function setStatusFilterDebug(item){ setStatusFilter(item);console.log(`[${typeof item}]: ${item}`)}
   const [roomFilter, setRoomFilter] = useState(0);
-  
-  function setRoomFilterDebug(item){setRoomFilter(item);console.log(`[${typeof item}]: ${item}`)}
+
+  //prints the selected status type to console
+  function setStatusFilterDebug(item){setStatusFilter(item); console.log(`[${typeof item}]: ${item}`)}
+  function setRoomFilterDebug(item){setRoomFilter(item); console.log(`[${typeof item}]: ${item}`)}
+
   const maintenanceList = maintenanceItems.filter(maintenanceItem => {
     const matchesSearch = maintenanceItem.computerName
       .toLowerCase()
@@ -89,9 +90,8 @@ function RepairsTrackPage() {
       <h1 className="text-3xl mb-3">Repairs and Maintenance</h1>
       {/* FILTERS ROW  */}
       <div className="flex-row mb-1 gap-1"> 
-        <input onChange={ (e) => setTextFilter(e.target.value) } value={textFilter} className="lg:w-full p-1 border-2" type="text" placeholder="Search for computers"/>
         <select 
-          className="border-2 gap-2 p-1" 
+          className="border-2 gap-2 p-1 cursor-pointer" 
           value={statusFilter} 
           onChange={(e)=> 
             setStatusFilterDebug(e.target.value)
@@ -102,42 +102,56 @@ function RepairsTrackPage() {
             <option key={index} value={repairType}>{repairType}</option>
           ))}
         </select>
-        <select
-          className="border-2 gap-2 p-1"
-          value={roomFilter}
-          onChange={(e)=>
-            setRoomFilterDebug(Number(e.target.value))
-          }
-        >
-          <option className="font-bold" value={0}> Show from all rooms </option>
-          {rooms.map((room)=>(
-            <option key={room.id} value={room.id}>{room.name}</option>
-          ))}
-        </select>
+        <input onChange={ (e) => setTextFilter(e.target.value) } value={textFilter} className="lg:w-full p-1 border-2" type="text" placeholder="Search for computers"/>
       </div>
-      <div className="flex-col p-2 border-2 h-full overflow-scroll gap-2">
-        {maintenanceList.map((item)=>{
-          // maybe this might not be the best implementation of this, but I also don't have a db yet soooooo
-          // (the pattern here is that the Maintenance Items' objects would hold a value in their
-          //  `room` key that would point back to actual items in the rooms table)
-          const roomName = rooms.find((room) => room.id === item.room)?.name;
-          return(  
-            <div className="flex-col p-2 border-2" key={item.id}>
-              <h1 className="text-2xl">{`HOSTNAME: ${item.computerName}`}</h1>
-              <h2 className="text-xl">{`ROOM: ${roomName}`}</h2>
-              <p>{`ASSIGNED TO: ${item.assignedTo}`}</p>
-              <p>{`ASSIGNED AT: ${new Date(item.assignedTime).toLocaleString()}`}</p>
-              <p>{`PICKED UP AT: ${new Date(item.pickupTime).toLocaleString()}`}</p>
-              {item.completedTime ? 
-                (<p className="font-medium italic">{`COMPLETED AT: ${new Date(item.completedTime).toLocaleString()}`}</p>) : ""}
-              <p>{`REPAIR TYPE: ${item.repairType}`}</p>
-              <p>{`REPAIR STATUS: ${item.repairStatus}`}</p>
-              <p className="italic">{`REMARKS: ${item.remarks ? item.remarks : "none"}`}</p>
-            </div>
-          )
-        })}
+      <div className="border-2 w-full overflow-hidden">
+        <div className="flex-col p-2 max-w-1/5 border-r-2 h-full gap-1">
+          <div 
+            className={`border-2 cursor-pointer flex-col p-2 ${roomFilter === 0 && "bg-green-200"}`}
+            onClick={()=> setRoomFilterDebug(Number(0))}
+          >
+            <h1>Show from all rooms</h1>
+          </div>
 
-        <p className="w-full text-center font-bold">~~ This is the end of the list ~~</p>
+          {rooms.map((room) => (
+            <div 
+              key={room.id} 
+              className={`border-2 cursor-pointer flex-col p-2 ${roomFilter === room.id && "bg-green-100"}`}
+              onClick={()=> setRoomFilterDebug(Number(room.id))}
+            >
+              <h1>{room.name}</h1>
+              <h2>{room.roomcode}</h2>
+            </div>
+          ))}
+
+        </div>
+        <div className="flex-col p-2 h-full w-full overflow-scroll gap-2">
+          {maintenanceList.map((item)=>{
+
+            //-----------------------------------------------------------------------------------------------
+            // maybe this might not be the best implementation of this, but I also don't have a db yet soooooo
+            // (the pattern here is that the Maintenance Items' objects would hold a value in their
+            //  `room` key that would point back to actual items in the rooms table)
+            const roomName = rooms.find((room) => room.id === item.room)?.name;
+            
+            return(  
+              <div className="flex-col p-2 border-2" key={item.id}>
+                <h1 className="text-2xl">{`HOSTNAME: ${item.computerName}`}</h1>
+                <h2 className="text-xl">{`ROOM: ${roomName}`}</h2>
+                <p>{`ASSIGNED TO: ${item.assignedTo}`}</p>
+                <p>{`REPAIR STATUS: ${item.repairStatus}`}</p>
+                {item.completedTime && 
+                  <p className="font-medium italic">{`COMPLETED AT: ${new Date(item.completedTime).toLocaleString()}`}</p> }
+                <p>{`ASSIGNED AT: ${new Date(item.assignedTime).toLocaleString()}`}</p>
+                <p>{`PICKED UP AT: ${new Date(item.pickupTime).toLocaleString()}`}</p>
+                <p>{`REPAIR TYPE: ${item.repairType}`}</p>
+                <p className="italic">{`REMARKS: ${item.remarks ? item.remarks : "none"}`}</p>
+              </div>
+            )
+          })}
+
+          <p className="w-full text-center font-bold">~~ This is the end of the list ~~</p>
+        </div>
       </div>
     </div>
   )
