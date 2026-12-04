@@ -18,8 +18,9 @@ function NavBar() {
 		<div className="flex flex-row p-2 gap-2">
 			{/* <h1 className="text-xl self-center pr-1">DETECTS</h1> */}
 			<NavButton to="/dashboard" linkName="Dashboard"/>
-			<NavButton to="/monitoring" linkName="Monitoring"/> 
-			<NavButton to="/tracking" linkName="Tracking"/> 
+			<NavButton to="/monitoring" linkName="Monitoring"/>
+			<NavButton to="/tracking" linkName="Tracking"/>
+			<NavButton to="/users" linkName="User Management"/>
 		</div>
 	)
 }
