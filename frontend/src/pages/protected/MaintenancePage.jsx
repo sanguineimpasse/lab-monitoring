@@ -1,9 +1,42 @@
 import { useState } from "react";
 
+const rooms_DUMMY = [
+  {id:1, name:"Computer Lab 1", roomcode:"CL1"},
+  {id:2, name:"Computer Lab 2", roomcode:"CL2"},
+  {id:3, name:"Computer Lab 3", roomcode:"CL3"},
+  {id:4, name:"Computer Lab 4", roomcode:"CL4"},
+  {id:5, name:"Mac Lab", roomcode:"MAC"},
+]
+
+const computers_dummy = [
+  { id: 1, name: "CC1", room: 5 },
+  { id: 2, name: "CC2", room: 3 },
+  { id: 3, name: "CC3", room: 1 },
+  { id: 4, name: "CC4", room: 4 },
+  { id: 5, name: "CC5", room: 2 },
+  { id: 6, name: "CC6", room: 5 },
+  { id: 7, name: "CC7", room: 2 },
+  { id: 8, name: "CC8", room: 1 },
+  { id: 9, name: "CC9", room: 3 },
+  { id: 10, name: "CC10", room: 4 },
+  { id: 11, name: "CC11", room: 1 },
+  { id: 12, name: "CC12", room: 5 },
+  { id: 13, name: "CC13", room: 3 },
+  { id: 14, name: "CC14", room: 2 },
+  { id: 15, name: "CC15", room: 4 },
+  { id: 16, name: "CC16", room: 3 },
+  { id: 17, name: "CC17", room: 1 },
+  { id: 18, name: "CC18", room: 5 },
+  { id: 19, name: "CC19", room: 4 },
+  { id: 20, name: "CC20", room: 2 },
+  { id: 21, name: "CC21", room: 5 },
+  { id: 22, name: "CC22", room: 1 },
+];
+
 // DUMMY DATA
 // { //DATA STRUCTURE
 //   id: 1, 
-//   name: "CC1", 
+//   computer: "CC1", 
 //   assignedTo: "Jebby", // <- should actually point to the actual database id of the user
 //   type: "Parts replacement", // maybe a tagging system would be better here
 //   remarks: "", // specifics of the repair, leave empty for none
@@ -17,37 +50,57 @@ import { useState } from "react";
 //   completedTime: null
 // }
 const items_DUMMY = [
-  { id: 1, name: "CC1", assignedTo: "Jebby", type: "Parts replacement", remarks: "", status: "Under repair", assignedTime: "2026-11-20T09:00:00Z", pickupTime: "2026-11-25T15:30:00Z", completedTime: null, room: 3 },
-  { id: 2, name: "CC2", assignedTo: "Maya", type: "Screen replacement", remarks: "Cracked display", status: "For pickup", assignedTime: "2026-11-18T10:15:00Z", pickupTime: "2026-11-25T16:00:00Z", completedTime: null, room: 1 },
-  { id: 3, name: "CC3", assignedTo: "Liam", type: "Battery replacement", remarks: "Battery drains quickly", status: "In service center", assignedTime: "2026-11-21T08:45:00Z", pickupTime: "2026-11-28T13:00:00Z", completedTime: null, room: 5 },
-  { id: 4, name: "CC4", assignedTo: "Ava", type: "Software troubleshooting", remarks: "Unable to install updates", status: "Waiting for technician", assignedTime: "2026-11-26T09:30:00Z", pickupTime: null, completedTime: null, room: 2 },
-  { id: 5, name: "CC5", assignedTo: "Noah", type: "Keyboard repair", remarks: "Several keys are unresponsive", status: "Under repair", assignedTime: "2026-11-22T11:00:00Z", pickupTime: "2026-11-29T15:00:00Z", completedTime: null, room: 4 },
-  { id: 6, name: "CC6", assignedTo: "Isla", type: "Parts replacement", remarks: "Replace power adapter", status: "Done", assignedTime: "2026-11-15T08:30:00Z", pickupTime: "2026-11-20T16:30:00Z", completedTime: "2026-11-19T12:45:00Z", room: 1 },
-  { id: 7, name: "CC7", assignedTo: "Ethan", type: "Operating system repair", remarks: "System fails to boot", status: "In service center", assignedTime: "2026-11-23T10:00:00Z", pickupTime: "2026-11-30T14:00:00Z", completedTime: null, room: 3 },
-  { id: 8, name: "CC8", assignedTo: "Zara", type: "Data recovery", remarks: "Recover files from failed drive", status: "Waiting for technician", assignedTime: "2026-11-27T09:15:00Z", pickupTime: null, completedTime: null, room: 5 },
-  { id: 9, name: "CC9", assignedTo: "Leo", type: "Fan cleaning", remarks: "", status: "For pickup", assignedTime: "2026-11-19T08:00:00Z", pickupTime: "2026-11-24T16:15:00Z", completedTime: null, room: 2 },
-  { id: 10, name: "CC10", assignedTo: "Amira", type: "Network troubleshooting", remarks: "Cannot connect to Wi-Fi", status: "Under repair", assignedTime: "2026-11-24T10:45:00Z", pickupTime: "2026-12-01T15:00:00Z", completedTime: null, room: 4 },
-  { id: 11, name: "CC11", assignedTo: "Kai", type: "Parts replacement", remarks: "Replace damaged charging port", status: "In service center", assignedTime: "2026-11-25T08:30:00Z", pickupTime: "2026-12-02T16:00:00Z", completedTime: null, room: 2 },
-  { id: 12, name: "CC12", assignedTo: "Sofia", type: "Software troubleshooting", remarks: "Device running slowly", status: "Done", assignedTime: "2026-11-16T09:00:00Z", pickupTime: "2026-11-21T15:45:00Z", completedTime: "2026-11-20T13:00:00Z", room: 5 },
-  { id: 13, name: "CC13", assignedTo: "Owen", type: "Keyboard repair", remarks: "", status: "Waiting for technician", assignedTime: "2026-11-28T11:15:00Z", pickupTime: null, completedTime: null, room: 1 },
-  { id: 14, name: "CC14", assignedTo: "Nina", type: "Screen replacement", remarks: "Display flickers intermittently", status: "Under repair", assignedTime: "2026-11-29T09:30:00Z", pickupTime: "2026-12-03T15:00:00Z", completedTime: null, room: 3 },
-  { id: 15, name: "CC15", assignedTo: "Arjun", type: "Battery replacement", remarks: "", status: "For pickup", assignedTime: "2026-11-17T10:00:00Z", pickupTime: "2026-11-23T16:00:00Z", completedTime: null, room: 4 },
-  { id: 16, name: "CC16", assignedTo: "Mila", type: "Data recovery", remarks: "Files missing after system crash", status: "In service center", assignedTime: "2026-11-30T08:45:00Z", pickupTime: "2026-12-04T14:30:00Z", completedTime: null, room: 2 },
-  { id: 17, name: "CC17", assignedTo: "Ezra", type: "Parts replacement", remarks: "Replace damaged hinge", status: "Done", assignedTime: "2026-11-14T09:15:00Z", pickupTime: "2026-11-19T16:30:00Z", completedTime: "2026-11-18T13:30:00Z", room: 1 },
-  { id: 18, name: "CC18", assignedTo: "Layla", type: "Operating system repair", remarks: "Frequent system errors", status: "Waiting for technician", assignedTime: "2026-12-01T10:30:00Z", pickupTime: null, completedTime: null, room: 5 },
-  { id: 19, name: "CC19", assignedTo: "Theo", type: "Network troubleshooting", remarks: "", status: "Under repair", assignedTime: "2026-11-26T08:15:00Z", pickupTime: "2026-12-03T16:00:00Z", completedTime: null, room: 3 },
-  { id: 20, name: "CC20", assignedTo: "Ivy", type: "Fan cleaning", remarks: "Fan is unusually loud", status: "For pickup", assignedTime: "2026-11-13T09:45:00Z", pickupTime: "2026-11-18T15:15:00Z", completedTime: null, room: 4 },
-  { id: 21, name: "CC21", assignedTo: "Mateo", type: "Parts replacement", remarks: "Replace faulty memory module", status: "In service center", assignedTime: "2026-12-02T08:30:00Z", pickupTime: null, completedTime: null, room: 2 }
+  { id: 1, computer: 1, assignedTo: "Jebby", type: "Parts replacement", remarks: "", status: "Under repair", assignedTime: "2026-11-20T09:00:00Z", pickupTime: "2026-11-25T15:30:00Z", completedTime: null },
+  { id: 2, computer: 2, assignedTo: "Maya", type: "Screen replacement", remarks: "Cracked display", status: "For pickup", assignedTime: "2026-11-18T10:15:00Z", pickupTime: "2026-11-25T16:00:00Z", completedTime: null },
+  { id: 3, computer: 3, assignedTo: "Liam", type: "Battery replacement", remarks: "Battery drains quickly", status: "In service center", assignedTime: "2026-11-21T08:45:00Z", pickupTime: "2026-11-28T13:00:00Z", completedTime: null },
+  { id: 4, computer: 4, assignedTo: "Ava", type: "Software troubleshooting", remarks: "Unable to install updates", status: "Waiting for technician", assignedTime: "2026-11-26T09:30:00Z", pickupTime: null, completedTime: null },
+  { id: 5, computer: 5, assignedTo: "Noah", type: "Keyboard repair", remarks: "Several keys are unresponsive", status: "Under repair", assignedTime: "2026-11-22T11:00:00Z", pickupTime: "2026-11-29T15:00:00Z", completedTime: null },
+  { id: 6, computer: 6, assignedTo: "Isla", type: "Parts replacement", remarks: "Replace power adapter", status: "Done", assignedTime: "2026-11-15T08:30:00Z", pickupTime: "2026-11-20T16:30:00Z", completedTime: "2026-11-19T12:45:00Z" },
+  { id: 7, computer: 7, assignedTo: "Ethan", type: "Operating system repair", remarks: "System fails to boot", status: "In service center", assignedTime: "2026-11-23T10:00:00Z", pickupTime: "2026-11-30T14:00:00Z", completedTime: null },
+  { id: 8, computer: 8, assignedTo: "Zara", type: "Data recovery", remarks: "Recover files from failed drive", status: "Waiting for technician", assignedTime: "2026-11-27T09:15:00Z", pickupTime: null, completedTime: null },
+  { id: 9, computer: 9, assignedTo: "Leo", type: "Fan cleaning", remarks: "", status: "For pickup", assignedTime: "2026-11-19T08:00:00Z", pickupTime: "2026-11-24T16:15:00Z", completedTime: null },
+  { id: 10, computer: 10, assignedTo: "Amira", type: "Network troubleshooting", remarks: "Cannot connect to Wi-Fi", status: "Under repair", assignedTime: "2026-11-24T10:45:00Z", pickupTime: "2026-12-01T15:00:00Z", completedTime: null },
+  { id: 11, computer: 11, assignedTo: "Kai", type: "Parts replacement", remarks: "Replace damaged charging port", status: "In service center", assignedTime: "2026-11-25T08:30:00Z", pickupTime: "2026-12-02T16:00:00Z", completedTime: null },
+  { id: 12, computer: 12, assignedTo: "Sofia", type: "Software troubleshooting", remarks: "Device running slowly", status: "Done", assignedTime: "2026-11-16T09:00:00Z", pickupTime: "2026-11-21T15:45:00Z", completedTime: "2026-11-20T13:00:00Z" },
+  { id: 13, computer: 13, assignedTo: "Owen", type: "Keyboard repair", remarks: "", status: "Waiting for technician", assignedTime: "2026-11-28T11:15:00Z", pickupTime: null, completedTime: null },
+  { id: 14, computer: 14, assignedTo: "Nina", type: "Screen replacement", remarks: "Display flickers intermittently", status: "Under repair", assignedTime: "2026-11-29T09:30:00Z", pickupTime: "2026-12-03T15:00:00Z", completedTime: null },
+  { id: 15, computer: 15, assignedTo: "Arjun", type: "Battery replacement", remarks: "", status: "For pickup", assignedTime: "2026-11-17T10:00:00Z", pickupTime: "2026-11-23T16:00:00Z", completedTime: null },
+  { id: 16, computer: 16, assignedTo: "Mila", type: "Data recovery", remarks: "Files missing after system crash", status: "In service center", assignedTime: "2026-11-30T08:45:00Z", pickupTime: "2026-12-04T14:30:00Z", completedTime: null },
+  { id: 17, computer: 17, assignedTo: "Ezra", type: "Parts replacement", remarks: "Replace damaged hinge", status: "Done", assignedTime: "2026-11-14T09:15:00Z", pickupTime: "2026-11-19T16:30:00Z", completedTime: "2026-11-18T13:30:00Z" },
+  { id: 18, computer: 18, assignedTo: "Layla", type: "Operating system repair", remarks: "Frequent system errors", status: "Waiting for technician", assignedTime: "2026-12-01T10:30:00Z", pickupTime: null, completedTime: null },
+  { id: 19, computer: 19, assignedTo: "Theo", type: "Network troubleshooting", remarks: "", status: "Under repair", assignedTime: "2026-11-26T08:15:00Z", pickupTime: "2026-12-03T16:00:00Z", completedTime: null },
+  { id: 20, computer: 20, assignedTo: "Ivy", type: "Fan cleaning", remarks: "Fan is unusually loud", status: "For pickup", assignedTime: "2026-11-13T09:45:00Z", pickupTime: "2026-11-18T15:15:00Z", completedTime: null },
+  { id: 21, computer: 21, assignedTo: "Mateo", type: "Parts replacement", remarks: "Replace faulty memory module", status: "In service center", assignedTime: "2026-12-02T08:30:00Z", pickupTime: null, completedTime: null },
+  { id: 22, computer: 8, assignedTo: "Ravi", type: "Screen replacement", remarks: "Screen has dead pixels", status: "Under repair", assignedTime: "2026-12-03T09:00:00Z", pickupTime: "2026-12-10T15:00:00Z", completedTime: null },
+  { id: 23, computer: 14, assignedTo: "Elena", type: "Battery replacement", remarks: "Battery does not hold charge", status: "Waiting for technician", assignedTime: "2026-12-04T10:30:00Z", pickupTime: null, completedTime: null },
+  { id: 24, computer: 2, assignedTo: "Marcus", type: "Network troubleshooting", remarks: "Intermittent connection", status: "In service center", assignedTime: "2026-12-05T08:45:00Z", pickupTime: "2026-12-12T14:00:00Z", completedTime: null },
+  { id: 25, computer: 19, assignedTo: "Priya", type: "Keyboard repair", remarks: "Spacebar is unresponsive", status: "Under repair", assignedTime: "2026-12-06T11:15:00Z", pickupTime: "2026-12-13T16:00:00Z", completedTime: null },
+  { id: 26, computer: 11, assignedTo: "Jonah", type: "Software troubleshooting", remarks: "Applications crash on launch", status: "For pickup", assignedTime: "2026-12-07T09:30:00Z", pickupTime: "2026-12-11T15:30:00Z", completedTime: null },
+  { id: 27, computer: 5, assignedTo: "Freya", type: "Fan cleaning", remarks: "Fan makes a rattling noise", status: "Waiting for technician", assignedTime: "2026-12-08T08:00:00Z", pickupTime: null, completedTime: null },
+  { id: 28, computer: 21, assignedTo: "Caleb", type: "Operating system repair", remarks: "System freezes during startup", status: "In service center", assignedTime: "2026-12-09T10:00:00Z", pickupTime: "2026-12-16T14:30:00Z", completedTime: null },
+  { id: 29, computer: 3, assignedTo: "Anya", type: "Parts replacement", remarks: "Replace damaged power adapter", status: "Under repair", assignedTime: "2026-12-10T09:15:00Z", pickupTime: "2026-12-17T15:00:00Z", completedTime: null },
+  { id: 30, computer: 17, assignedTo: "Dante", type: "Data recovery", remarks: "Recover files from an unreadable drive", status: "Waiting for technician", assignedTime: "2026-12-11T11:00:00Z", pickupTime: null, completedTime: null }
 ];
 
+//fake joins for the fake tables, EVERYTHING'S FAKE!
+function joinDummy(){
+  const rooms = rooms_DUMMY;
+  const computers = computers_dummy;
+  const records = items_DUMMY;
 
-const rooms_DUMMY = [
-  {id:1, name:"Computer Lab 1", roomcode:"CL1"},
-  {id:2, name:"Computer Lab 2", roomcode:"CL2"},
-  {id:3, name:"Computer Lab 3", roomcode:"CL3"},
-  {id:4, name:"Computer Lab 4", roomcode:"CL4"},
-  {id:5, name:"Mac Lab", roomcode:"MAC"},
-]
+  const joined1 = computers.map(computer => ({
+    ...computer,
+    room: rooms.find(room => room.id === computer.room)
+  }));
+
+
+  const joined2 = records.map( record =>({
+    ...record,
+    computer: joined1.find((computer) => computer.id === record.computer)
+  }))
+
+  return joined2
+}
 
 //should these be pre-configured, or a user customizable list too? can't decide yet
 const repairTypes = [
@@ -84,7 +137,7 @@ const repairTypes = [
 // }
 
 function MaintenancePage() {
-  const [maintenanceItems, setMaintenanceItems] = useState(items_DUMMY);
+  const [maintenanceItems, setMaintenanceItems] = useState(joinDummy()); //this function will now run every re-render, production READY!💀💀💀
   const [rooms, setRooms] = useState(rooms_DUMMY);
 
   const [searchString, setSearchString] = useState('')
@@ -100,7 +153,7 @@ function MaintenancePage() {
   const maintenanceList = maintenanceItems
     .filter(maintenanceItem => {
       const matchesSearch = 
-        maintenanceItem.name.toLowerCase().includes(searchString.toLowerCase()) ||
+        maintenanceItem.computer.name.toLowerCase().includes(searchString.toLowerCase()) ||
         maintenanceItem.type.toLowerCase().includes(searchString.toLowerCase())
 
       const matchesStatus = 
@@ -201,35 +254,26 @@ function MaintenancePage() {
         </div>
         {/* main list */}
         <div className="flex-col p-2 h-full w-full overflow-scroll gap-1">
-          {maintenanceList.map((record)=>{
-
-            //-----------------------------------------------------------------------------------------------
-            // maybe this might not be the best implementation of this, but I also don't have a db yet soooooo
-            // (the pattern here is that the Maintenance Items' objects would hold a value in their
-            //  `room` key that would point back to actual items in the rooms table)
-            const roomName = rooms.find((room) => room.id === record.room)?.name;
-            
-            return(  
-              <div className="flex-row border-2" key={record.id}>
-                <div className="w-1/3 flex-col p-2 justify-center">
-                  <h1 className="text-2xl">
-                    {record.name ? record.name : "HOSTNAME"} - {roomName ? roomName : "!MISSING ROOM!"}
-                  </h1>
-                  <p>{record.assignedTo} - {record.status}</p>
-                </div>
-                <div className="w-1/3 flex-col p-2 justify-center">
-                  <p className="text-xs">{record.category}</p>
-                  <p className="text-lg font-medium">{record.type}</p>
-                  <p className="italic">{record.remarks ? record.remarks : "no remarks"}</p>
-                </div>
-                <div className="w-1/3 flex-col p-2 justify-center">
-                  {record.completedTime && <p className="text-lg font-medium">{`COMPLETED AT: ${new Date(record.completedTime).toLocaleString()}`}</p>}
-                  {record.pickupTime && <p className={record.completedTime ? "text-sm italic" : "text-lg font-medium"}>{`PICKED UP AT: ${new Date(record.pickupTime).toLocaleString()}`}</p>}
-                  <p className={record.pickupTime ? "text-sm italic" : "text-lg font-medium"}>{`ASSIGNED AT: ${new Date(record.assignedTime).toLocaleString()}`}</p>
-                </div>
+          {maintenanceList.map((record)=>(  
+            <div className="flex-row border-2" key={record.id}>
+              <div className="w-1/3 flex-col p-2 justify-center">
+                <h1 className="text-2xl">
+                  {record.name ? record.name : "HOSTNAME"} - {record.computer.room.name ? record.computer.room.name : "!MISSING ROOM!"}
+                </h1>
+                <p>{record.assignedTo} - {record.status}</p>
               </div>
-            )
-          })}
+              <div className="w-1/3 flex-col p-2 justify-center">
+                <p className="text-xs">{record.category}</p>
+                <p className="text-lg font-medium">{record.type}</p>
+                <p className="italic">{record.remarks ? record.remarks : "no remarks"}</p>
+              </div>
+              <div className="w-1/3 flex-col p-2 justify-center">
+                {record.completedTime && <p className="text-lg font-medium">{`COMPLETED AT: ${new Date(record.completedTime).toLocaleString()}`}</p>}
+                {record.pickupTime && <p className={record.completedTime ? "text-sm italic" : "text-lg font-medium"}>{`PICKED UP AT: ${new Date(record.pickupTime).toLocaleString()}`}</p>}
+                <p className={record.pickupTime ? "text-sm italic" : "text-lg font-medium"}>{`ASSIGNED AT: ${new Date(record.assignedTime).toLocaleString()}`}</p>
+              </div>
+            </div>
+          ))}
 
           <p className="w-full text-center font-bold">
             {maintenanceList.length === 0 ?
