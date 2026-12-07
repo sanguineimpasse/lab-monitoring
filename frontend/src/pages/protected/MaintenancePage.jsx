@@ -49,7 +49,7 @@ const computers_dummy = [
 //   pickupTime: null, 
 //   completedTime: null
 // }
-const items_DUMMY = [
+const records_DUMMY = [
   { id: 1, computer: 1, assignedTo: "Jebby", type: "Parts replacement", remarks: "", status: "Under repair", assignedTime: "2026-11-20T09:00:00Z", pickupTime: "2026-11-25T15:30:00Z", completedTime: null },
   { id: 2, computer: 2, assignedTo: "Maya", type: "Screen replacement", remarks: "Cracked display", status: "For pickup", assignedTime: "2026-11-18T10:15:00Z", pickupTime: "2026-11-25T16:00:00Z", completedTime: null },
   { id: 3, computer: 3, assignedTo: "Liam", type: "Battery replacement", remarks: "Battery drains quickly", status: "In service center", assignedTime: "2026-11-21T08:45:00Z", pickupTime: "2026-11-28T13:00:00Z", completedTime: null },
@@ -86,7 +86,7 @@ const items_DUMMY = [
 function joinDummy(){
   const rooms = rooms_DUMMY;
   const computers = computers_dummy;
-  const records = items_DUMMY;
+  const records = records_DUMMY;
 
   const joined1 = computers.map(computer => ({
     ...computer,
