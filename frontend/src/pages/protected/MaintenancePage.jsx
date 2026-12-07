@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const rooms_DUMMY = [
   {id:1, name:"Computer Lab 1", roomcode:"CL1"},
@@ -101,6 +101,9 @@ function joinDummy(){
 
   return joined2
 }
+function fakePagination(items, { limit, offset = 0 }) {
+  return items.slice(offset, offset + limit);
+}
 
 //should these be pre-configured, or a user customizable list too? can't decide yet
 const repairTypes = [
@@ -109,7 +112,6 @@ const repairTypes = [
   "Done",
   //"In service center",
 ]
-
 // const searchTypes = [
 //   "By PC",
 //   "By assignee",
@@ -135,10 +137,33 @@ const repairTypes = [
 //     </select>
 //   )
 // }
+const REFRESH_INTERVAL = 5000;
+const RECORD_COUNT_LIMIT = 20;
 
 function MaintenancePage() {
-  const [records, setMaintenanceItems] = useState(joinDummy()); //this function will now run every re-render, production READY!💀💀💀
-  const [rooms, setRooms] = useState(rooms_DUMMY);
+  const [records, setRecords] = useState([]);
+  const [rooms, setRooms] = useState([]);
+
+  const [refreshing, setRefreshing] = useState(false);
+  useEffect(() => {
+    let offset = 0;
+    const items = joinDummy();//this function will now run every re-render. -- production READY!💀💀💀
+
+    const updateItems = () => {
+      setRecords(fakePagination(items, {
+        limit: RECORD_COUNT_LIMIT,
+        offset
+      }));
+      setRooms(rooms_DUMMY);
+      
+      console.log("Updated the list")
+
+    };
+
+    updateItems(); // Show the first page immediately
+    const intervalId = setInterval(updateItems, REFRESH_INTERVAL);
+    return () => clearInterval(intervalId);
+  }, []);
 
   const [searchString, setSearchString] = useState('')
   const [status, setRepairStatus] = useState('')
@@ -214,7 +239,10 @@ function MaintenancePage() {
           </button>
         ))}
         </div>
-        <div className="grow"></div> 
+        <div className="grow"></div>
+        <p className=" pr-2 text-sm self-center select-none">
+          {`Showing ${records.length <= 0 ? "no" : records.length} ${records.length === 1 ? "entry" : "entries"}. Sorted by assigned time`}
+        </p>
         {/* list order */}
         <div className="self-end border-2">
           <button 
