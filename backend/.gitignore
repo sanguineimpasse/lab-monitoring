@@ -1,5 +1,5 @@
 .directory
+node_modules
 .env
 
-node_modules
-database.db
+*.sqlite

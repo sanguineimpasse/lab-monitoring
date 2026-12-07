@@ -1,69 +1,10 @@
-const { Sequelize, DataTypes } = require('sequelize');
-const sequelize = new Sequelize('sqlite::memory:');
+import 'dotenv/config'
+import { Sequelize } from 'sequelize';
 
-//MODELS
-const Room = sequelize.define(
-  'Room',
-  {
-    name:{
-      type: DataTypes.STRING,
-      allowNull: false
-    },
-    roomcode:{
-      type: DataTypes.STRING,
-      allowNull: false
-    }
-  }
-)
+// const sequelize = new Sequelize('sqlite::memory:'); //quick testing (only stores to RAM)
+const sequelize = new Sequelize({
+  dialect: 'sqlite',
+  storage: `${process.env.DATABASE_NAME}.sqlite` || './app.sqlite'
+});
 
-const Computer = sequelize.define(
-  'Computer',
-  {
-    name:{
-      type: DataTypes.STRING,
-      allowNull: false
-    },
-    room:{
-      allowNull: true
-    },
-  }
-)
-
-const MaintenanceRecord = sequelize.define(
-  'MaintenanceRecord',
-  {
-    computer:{
-      type: DataTypes.STRING,
-      allowNull: false,
-    },
-    assignedTo:{
-      type: DataTypes.STRING,
-      allowNull: false,
-    },
-    type:{
-      type: DataTypes.STRING,
-      allowNull: false,
-    },
-    remarks:{
-      type: DataTypes.STRING,
-      allowNull: true,
-    },
-    status:{
-      type: DataTypes.INTEGER,
-      allowNull: false,
-    },
-    assignedTime:{
-      type: DataTypes.STRING, //store as ISO strings hehez
-      allowNull:false,      
-    },
-    pickupTime:{
-      type: DataTypes.STRING,
-      allowNull: true,
-    },
-    completedTime:{
-      type: DataTypes.STRING,
-      allowNull: true,
-    },
-  }
-)
-
+export default sequelize;
