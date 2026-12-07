@@ -41,7 +41,6 @@ const items_DUMMY = [
 ];
 
 
-
 const rooms_DUMMY = [
   {id:1, name:"Computer Lab 1", roomcode:"CL1"},
   {id:2, name:"Computer Lab 2", roomcode:"CL2"},
@@ -95,8 +94,8 @@ function MaintenancePage() {
   const [sortDirection, setSortDirection] = useState(true) //true means descending
 
   //prints the selected status type to console
-  function setStatusFilterDebug(item){setRepairStatus(item); console.log(`[${typeof item}]: ${item}`)}
-  function setRoomFilterDebug(item){setRoomFilter(item); console.log(`[${typeof item}]: ${item}`)}
+  function setStatusFilterDebug(a){setRepairStatus(a); console.log(`[${typeof a}]: ${a}`)}
+  function setRoomFilterDebug(a){setRoomFilter(a); console.log(`[${typeof a}]: ${a}`)}
 
   const maintenanceList = maintenanceItems
     .filter(maintenanceItem => {
@@ -126,11 +125,12 @@ function MaintenancePage() {
     <div className="px-3 py-2 flex-col h-full overflow-hidden">
       <h1 className="text-3xl mb-3">Maintenance History</h1>
       {/* SEARCH ROW  */}
-      <div className="mb-1 gap-1"> 
+      <div className="mb-1 ">
+        <button className="p-1 border-2 cursor-pointer hover:bg-green-100">Clear</button>
         <input 
-          onChange={ (e) => setSearchString(e.target.value) } 
+          className="lg:w-full p-1 border-2 border-l-0" 
+          onChange={(e) => setSearchString(e.target.value)} 
           value={searchString} 
-          className="lg:w-full p-1 border-2" 
           type="text" 
           placeholder="Search for computers or repair type"
         />
@@ -198,35 +198,34 @@ function MaintenancePage() {
               <h2 className="italic">{room.roomcode}</h2>
             </div>
           ))}
-
         </div>
         {/* main list */}
         <div className="flex-col p-2 h-full w-full overflow-scroll gap-1">
-          {maintenanceList.map((item)=>{
+          {maintenanceList.map((record)=>{
 
             //-----------------------------------------------------------------------------------------------
             // maybe this might not be the best implementation of this, but I also don't have a db yet soooooo
             // (the pattern here is that the Maintenance Items' objects would hold a value in their
             //  `room` key that would point back to actual items in the rooms table)
-            const roomName = rooms.find((room) => room.id === item.room)?.name;
+            const roomName = rooms.find((room) => room.id === record.room)?.name;
             
             return(  
-              <div className="flex-row border-2" key={item.id}>
+              <div className="flex-row border-2" key={record.id}>
                 <div className="w-1/3 flex-col p-2 justify-center">
                   <h1 className="text-2xl">
-                    {item.name ? item.name : "HOSTNAME"} - {roomName ? roomName : "!MISSING ROOM!"}
+                    {record.name ? record.name : "HOSTNAME"} - {roomName ? roomName : "!MISSING ROOM!"}
                   </h1>
-                  <p>{item.assignedTo} - {item.status}</p>
+                  <p>{record.assignedTo} - {record.status}</p>
                 </div>
                 <div className="w-1/3 flex-col p-2 justify-center">
-                  <p className="text-xs">{item.category}</p>
-                  <p className="text-lg font-medium">{item.type}</p>
-                  <p className="italic">{item.remarks ? item.remarks : "no remarks"}</p>
+                  <p className="text-xs">{record.category}</p>
+                  <p className="text-lg font-medium">{record.type}</p>
+                  <p className="italic">{record.remarks ? record.remarks : "no remarks"}</p>
                 </div>
                 <div className="w-1/3 flex-col p-2 justify-center">
-                  {item.completedTime && <p className="text-lg font-medium">{`COMPLETED AT: ${new Date(item.completedTime).toLocaleString()}`}</p>}
-                  {item.pickupTime && <p className={item.completedTime ? "text-sm italic" : "text-lg font-medium"}>{`PICKED UP AT: ${new Date(item.pickupTime).toLocaleString()}`}</p>}
-                  <p className={item.pickupTime ? "text-sm italic" : "text-lg font-medium"}>{`ASSIGNED AT: ${new Date(item.assignedTime).toLocaleString()}`}</p>
+                  {record.completedTime && <p className="text-lg font-medium">{`COMPLETED AT: ${new Date(record.completedTime).toLocaleString()}`}</p>}
+                  {record.pickupTime && <p className={record.completedTime ? "text-sm italic" : "text-lg font-medium"}>{`PICKED UP AT: ${new Date(record.pickupTime).toLocaleString()}`}</p>}
+                  <p className={record.pickupTime ? "text-sm italic" : "text-lg font-medium"}>{`ASSIGNED AT: ${new Date(record.assignedTime).toLocaleString()}`}</p>
                 </div>
               </div>
             )
