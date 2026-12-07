@@ -84,7 +84,7 @@ const repairTypes = [
 //   )
 // }
 
-function RepairsTrackPage() {
+function MaintenancePage() {
   const [maintenanceItems, setMaintenanceItems] = useState(items_DUMMY);
   const [rooms, setRooms] = useState(rooms_DUMMY);
 
@@ -246,4 +246,4 @@ function RepairsTrackPage() {
 }
 
 
-export default RepairsTrackPage;
+export default MaintenancePage;

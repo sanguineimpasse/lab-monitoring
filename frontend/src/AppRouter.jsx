@@ -6,7 +6,7 @@ import LoginPage from "./pages/LoginPage"
 
 import DashboardPage from "./pages/protected/DashboardPage"
 import ComputerMonPage from "./pages/protected/ComputerMonPage"
-import RepairsTrackPage from "./pages/protected/RepairsTrackPage"
+import MaintenancePage from "./pages/protected/MaintenancePage"
 
 function AppRouter(){
     return(
@@ -18,7 +18,7 @@ function AppRouter(){
             <Route element={<ProtectedLayout />}>
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/monitoring" element={<ComputerMonPage/>} />
-              <Route path="/tracking" element={<RepairsTrackPage/>} />
+              <Route path="/tracking" element={<MaintenancePage/>} />
               {/* <Route path="/blocks" element={<BlocksPage />} /> */}
             </Route>
             <Route path="*" element={<NotFound />} />
