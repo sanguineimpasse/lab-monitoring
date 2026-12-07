@@ -1,14 +1,69 @@
-import Database from 'better-sqlite3';
+const { Sequelize, DataTypes } = require('sequelize');
+const sequelize = new Sequelize('sqlite::memory:');
 
-const db = new Database("database.db");
+//MODELS
+const Room = sequelize.define(
+  'Room',
+  {
+    name:{
+      type: DataTypes.STRING,
+      allowNull: false
+    },
+    roomcode:{
+      type: DataTypes.STRING,
+      allowNull: false
+    }
+  }
+)
 
-db.exec(`
-  CREATE TABLE IF NOT EXISTS computers (
-      id INT AUTO_INCREMENT PRIMARY KEY,
-      hostname VARCHAR(255) NOT NULL UNIQUE,
-      room VARCHAR(100),
-      last_seen TIMESTAMP NULL
-  );  
-`)
+const Computer = sequelize.define(
+  'Computer',
+  {
+    name:{
+      type: DataTypes.STRING,
+      allowNull: false
+    },
+    room:{
+      allowNull: true
+    },
+  }
+)
 
-export default db;
+const MaintenanceRecord = sequelize.define(
+  'MaintenanceRecord',
+  {
+    computer:{
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    assignedTo:{
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    type:{
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    remarks:{
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    status:{
+      type: DataTypes.INTEGER,
+      allowNull: false,
+    },
+    assignedTime:{
+      type: DataTypes.STRING, //store as ISO strings hehez
+      allowNull:false,      
+    },
+    pickupTime:{
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    completedTime:{
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+  }
+)
+
