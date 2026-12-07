@@ -258,7 +258,7 @@ function MaintenancePage() {
             <div className="flex-row border-2" key={record.id}>
               <div className="w-1/3 flex-col p-2 justify-center">
                 <h1 className="text-2xl">
-                  {record.name ? record.name : "HOSTNAME"} - {record.computer.room.name ? record.computer.room.name : "!MISSING ROOM!"}
+                  {record.computer.name ? record.computer.name : "HOSTNAME"} - {record.computer.room.name ? record.computer.room.name : "!MISSING ROOM!"}
                 </h1>
                 <p>{record.assignedTo} - {record.status}</p>
               </div>
