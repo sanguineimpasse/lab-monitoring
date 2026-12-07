@@ -137,7 +137,7 @@ const repairTypes = [
 // }
 
 function MaintenancePage() {
-  const [maintenanceItems, setMaintenanceItems] = useState(joinDummy()); //this function will now run every re-render, production READY!💀💀💀
+  const [records, setMaintenanceItems] = useState(joinDummy()); //this function will now run every re-render, production READY!💀💀💀
   const [rooms, setRooms] = useState(rooms_DUMMY);
 
   const [searchString, setSearchString] = useState('')
@@ -150,22 +150,22 @@ function MaintenancePage() {
   function setStatusFilterDebug(a){setRepairStatus(a); console.log(`[${typeof a}]: ${a}`)}
   function setRoomFilterDebug(a){setRoomFilter(a); console.log(`[${typeof a}]: ${a}`)}
 
-  const maintenanceList = maintenanceItems
-    .filter(maintenanceItem => {
+  const maintenanceList = records
+    .filter(record => {
       const matchesSearch = 
-        maintenanceItem.computer.name.toLowerCase().includes(searchString.toLowerCase()) ||
-        maintenanceItem.type.toLowerCase().includes(searchString.toLowerCase())
+        record.computer.name.toLowerCase().includes(searchString.toLowerCase()) ||
+        record.type.toLowerCase().includes(searchString.toLowerCase())
 
       const matchesStatus = 
         status === "" || 
-        maintenanceItem.status.toLowerCase() === status.toLowerCase()
+        record.status.toLowerCase() === status.toLowerCase()
       
       const matchesRoom =
         roomFilter === 0 ||
-        maintenanceItem.room === roomFilter // the match here would be changed to room.roomcode (or id) in proper prod
+        record.room === roomFilter // the match here would be changed to room.roomcode (or id) in proper prod
 
       const matchesHideDone =
-        !hideDone || maintenanceItem.status.toLowerCase() !== "done"
+        !hideDone || record.status.toLowerCase() !== "done"
 
       return matchesSearch && matchesStatus && matchesRoom && matchesHideDone
     })
