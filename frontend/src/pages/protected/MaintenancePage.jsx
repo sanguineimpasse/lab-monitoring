@@ -187,7 +187,7 @@ function MaintenancePage() {
       
       const matchesRoom =
         roomFilter === 0 ||
-        record.room === roomFilter // the match here would be changed to room.roomcode (or id) in proper prod
+        record.computer.room.id === roomFilter // the match here would be changed to room.roomcode (or id) in proper prod
 
       const matchesHideDone =
         !hideDone || record.status.toLowerCase() !== "done"
