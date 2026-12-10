@@ -1,5 +1,5 @@
-import { DataTypes } from "sequelize"
-import sequelize from "../db.js"
+import { DataTypes } from "sequelize";
+import sequelize from "../db.js";
 
 //MODELS
 export const Room = sequelize.define(
@@ -14,7 +14,7 @@ export const Room = sequelize.define(
       allowNull: false
     }
   }
-)
+);
 
 export const Computer = sequelize.define(
   'Computer',
@@ -28,7 +28,7 @@ export const Computer = sequelize.define(
       allowNull: true
     },
   }
-)
+);
 
 export const MaintenanceRecord = sequelize.define(
   'MaintenanceRecord',
@@ -66,4 +66,4 @@ export const MaintenanceRecord = sequelize.define(
       allowNull: true,
     },
   }
-)
+);
